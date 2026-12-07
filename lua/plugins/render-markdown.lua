@@ -9,6 +9,12 @@ return {
         -- circled-number icons. Trailing space provides separation between
         -- the marker and the heading title.
         icons = { "# ", "## ", "### ", "#### ", "##### ", "###### " },
+        -- IntelliJ paints the header band behind the text only
+        width = "block",
+      },
+      code = {
+        -- IntelliJ keeps code block chrome at text width, not window width
+        width = "block",
       },
     },
   },
