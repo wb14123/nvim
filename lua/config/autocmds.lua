@@ -16,3 +16,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
     end
   end,
 })
+
+-- LSP status indicator: warns when a server cannot start (missing executable,
+-- no project root) and feeds the statusline component in lua/plugins/lualine.lua
+require("config.lsp_status").setup()
