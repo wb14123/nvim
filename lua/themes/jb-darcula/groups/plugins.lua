@@ -363,7 +363,10 @@ return function(p)
   hl.DiffviewFilePanelCounter = { fg = p.comment }
   hl.DiffviewFilePanelSelected = { fg = p.fg_max, bg = p.selection }
   hl.DiffviewFilePanelPath = { fg = p.comment }
-  hl.DiffviewDiffAddAsDelete = { fg = p.error, bg = p.diff_delete }
+  -- old-side buffer of a 2-way diff: DiffAdd rendered as a deletion.
+  -- Background only, so the syntax colors of the code stay visible.
+  -- diffview.nvim rebuilds this group from DiffDelete at startup.
+  hl.DiffviewDiffAddAsDelete = { bg = p.diff_delete }
 
   ---------------------------------------------------------------------------
   -- nvim-dap-ui

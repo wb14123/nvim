@@ -11,6 +11,11 @@ return {
       "DiffviewFileHistory",
       "DiffviewRefresh",
     },
-    opts = {},
+    opts = {
+      -- Show additions in the old-state buffer as deletions (see
+      -- :h diffview-config-enhanced_diff_hl). Without this both sides of a
+      -- side-by-side diff use DiffAdd, so removed lines look green.
+      enhanced_diff_hl = true,
+    },
   },
 }

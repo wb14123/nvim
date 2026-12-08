@@ -127,10 +127,13 @@ return function(p)
   ---------------------------------------------------------------------------
   -- diff / vcs
   ---------------------------------------------------------------------------
-  hl.DiffAdd = { fg = p.added, bg = p.diff_add }
-  hl.DiffChange = { fg = p.fg, bg = p.diff_change }
-  hl.DiffDelete = { fg = p.error, bg = p.diff_delete }
-  hl.DiffText = { fg = p.fg_max, bg = p.diff_text, bold = true }
+  -- Diff backgrounds carry no foreground color on purpose: Neovim draws these
+  -- groups over the whole line and their fg would replace the syntax colors.
+  -- See "deliberate deviations" in themes/jb-darcula/init.lua.
+  hl.DiffAdd = { bg = p.diff_add }
+  hl.DiffChange = { bg = p.diff_change }
+  hl.DiffDelete = { bg = p.diff_delete }
+  hl.DiffText = { bg = p.diff_text, bold = true }
   hl.Added = { fg = p.added }
   hl.Changed = { fg = p.modified }
   hl.Removed = { fg = p.deleted }

@@ -13,6 +13,11 @@
 --  Deliberate deviations from the IDE:
 --    markdown prose      #c5c9c5  user's previous kanagawa foreground
 --    markdown headings   #cc7832  IDE falls back to CONSTANT purple
+--    diff backgrounds    lighter tints (see below) and no foreground color.
+--                        Neovim paints DiffAdd/DiffChange/DiffDelete/DiffText
+--                        over the whole line, so an fg value erases the syntax
+--                        colors of the code. Deleted lines get a faint warm
+--                        tint instead of the red text that the IDE uses.
 --
 --  Key Darcula values:
 --    editor background          #2b2b2b        TEXT / BackgroundDark
@@ -40,7 +45,8 @@
 --    search result              #155221        SEARCH_RESULT_ATTRIBUTES
 --    matched brace              #ffef28 on #3b514d
 --    diff inserted/modified/deleted backgrounds
---                               294436 / 385570 / 484a4a
+--                               31463a / 3d5c7a / 4a4242 (IDE: 294436 / 385570
+--                               / 484a4a, lightened for readability)
 --
 --  Files:
 --    lua/themes/jb-darcula/groups/editor.lua   UI, gutter, floats, diagnostics
@@ -112,10 +118,10 @@ M.palette = {
   search_text = "#32593d",
   brace_fg = "#ffef28",
   brace_bg = "#3b514d",
-  diff_add = "#294436",
-  diff_change = "#385570",
-  diff_text = "#3f628c",
-  diff_delete = "#484a4a",
+  diff_add = "#31463a",
+  diff_change = "#3d5c7a",
+  diff_text = "#48709a",
+  diff_delete = "#4a4242",
   todo = "#a8c023",
   link = "#287bde",
   shadow = "#232323",
